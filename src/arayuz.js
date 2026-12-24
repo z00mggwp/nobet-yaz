@@ -292,7 +292,9 @@
   });
   $('excel').addEventListener('click', () => {
     const { basliklar, sira } = satirlar();
-    const o = D.ozet(girdi(), s.liste);
+    let o;
+    // Kutulardan biri bozuksa sessizce kalmasın.
+    try { o = D.ozet(girdi(), s.liste); } catch (h) { hata(h.message); return; }
     const veri = globalThis.NY.xlsx.workbook([
       { name: 'Nöbet listesi', columns: basliklar.map((b) => ({ title: b, width: 22 })), rows: sira },
       { name: 'Özet', columns: ['Ad', 'Toplam', 'Hafta içi', 'Cuma', 'Cumartesi', 'Pazar', 'Tatil'].map((b, i) => ({ title: b, type: i ? 'sayi' : undefined, width: i ? 12 : 24 })), rows: o.map((x) => [x.ad, x.toplam, x.hafta, x.cuma, x.cumartesi, x.pazar, x.tatil]) },
