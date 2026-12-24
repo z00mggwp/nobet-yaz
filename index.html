@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Nöbet Yaz — adil aylık nöbet listesi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="yazdirma-yok">
+  <h1>Nöbet Yaz</h1>
+  <p>İsimleri ve izin günlerini girin, hafta sonları eşit dağıtılmış aylık nöbet listesini alın.
+  Üyelik yok; bilgiler yalnızca bu tarayıcıda kalır.</p>
+  <p><button type="button" id="ornek">Örnekle dene</button></p>
+</header>
+<main>
+  <section class="yazdirma-yok">
+    <h2>1. Ay</h2>
+    <div class="satir">
+      <label>Ay <input type="month" id="ay"></label>
+      <label>İki nöbet arasında en az
+        <select id="bosluk"><option value="0">0 gün (arka arkaya olabilir)</option><option value="1">1 gün</option><option value="2">2 gün</option><option value="3">3 gün</option></select>
+      </label>
+    </div>
+    <p class="not">Resmi tatil ve bayram günlerine tıklayın. Sabit tarihliler işaretli gelir; dini bayramları siz işaretleyin.</p>
+    <div id="takvim"></div>
+  </section>
+
+  <section class="yazdirma-yok">
+    <h2>2. Kişiler</h2>
+    <p class="not">Günleri "3, 7, 10-14" gibi yazın. Grup (ör. Asistan, Uzman) yazarsanız her grubun nöbeti ayrı dağıtılır.</p>
+    <label class="blok">Toplu ekle (her satıra bir ad)
+      <textarea id="adlar" rows="3"></textarea></label>
+    <p><button type="button" id="ekle">Listeye ekle</button></p>
+    <div class="kaydir"><table id="kisiler">
+      <thead><tr><th>Ad</th><th>Grup</th><th>Nöbet tutamaz</th><th>Nöbet ister</th><th>Kaç nöbet (boş: eşit)</th><th>Geçen ay son nöbet günü</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <h3>Günde kaç nöbetçi?</h3>
+    <div id="ihtiyac"></div>
+  </section>
+
+  <p class="yazdirma-yok"><button type="button" id="dagit" class="ana">Listeyi oluştur</button></p>
+  <p id="hata" role="alert" hidden></p>
+
+  <section id="sonuc" hidden>
+    <h2 id="baslik"></h2>
+    <div id="sorunlar" aria-live="polite"></div>
+    <div class="satir yazdirma-yok">
+      <button type="button" id="excel">Excel indir</button>
+      <button type="button" id="yazdir">Yazdır / PDF</button>
+      <button type="button" id="kopyala">Metin olarak kopyala</button>
+      <button type="button" id="sonraki">Sonraki aya geç</button>
+    </div>
+    <p class="not yazdirma-yok">İsmi elle değiştirirseniz o nöbet sabitlenir; "Listeyi oluştur" sabitlenenlere dokunmadan kalanı yeniden dağıtır.</p>
+    <div class="kaydir"><table id="liste"></table></div>
+    <h3>Kim kaç nöbet tutuyor?</h3>
+    <div class="kaydir"><table id="ozet"></table></div>
+  </section>
+
+  <section class="yazdirma-yok">
+    <h2>Yedek</h2>
+    <div class="satir">
+      <button type="button" id="yedek">Yedek indir</button>
+      <label class="dugme">Yedek yükle <input type="file" id="yukle" accept=".json" hidden></label>
+      <button type="button" id="temizle">Hepsini sil</button>
+    </div>
+  </section>
+</main>
+<footer class="yazdirma-yok">
+  <p><a href="https://github.com/z00mggwp/nobet-yaz">Kaynak kodu (MIT)</a></p>
+</footer>
+<script src="src/zip.js"></script>
+<script src="src/xlsx.js"></script>
+<script src="src/dagit.js"></script>
+<script src="src/arayuz.js"></script>
+</body>
+</html>

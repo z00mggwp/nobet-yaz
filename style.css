@@ -1,0 +1,38 @@
+:root { color-scheme: light dark; --kenar: #8885; --vurgu: #0b6bcb; --tatil: #e8890022; --kotu: #c62828; }
+@media (prefers-color-scheme: dark) { :root { --vurgu: #6cb0ff; --kotu: #ff7b72; } }
+* { box-sizing: border-box; }
+body { font: 16px/1.45 system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 1rem; }
+h1 { margin-bottom: 0; }
+h2 { font-size: 1.15rem; margin: 1.8rem 0 .5rem; }
+h3 { font-size: 1rem; }
+a { color: var(--vurgu); }
+input, select, textarea, button, .dugme { font: inherit; padding: .3rem .5rem; border: 1px solid var(--kenar); border-radius: 6px; background: transparent; color: inherit; }
+select option { background: Canvas; color: CanvasText; }
+button, .dugme { cursor: pointer; color: var(--vurgu); }
+button.ana { background: var(--vurgu); color: Canvas; font-weight: 600; padding: .6rem 1.4rem; }
+.satir { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+.blok textarea { display: block; width: 100%; max-width: 24rem; }
+.not { opacity: .7; font-size: .9rem; }
+.kaydir { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid var(--kenar); padding: .25rem .4rem; text-align: left; vertical-align: middle; }
+th { font-size: .85rem; }
+td input { width: 100%; min-width: 5rem; }
+td input[type="number"] { min-width: 3.5rem; }
+tr.tatil-gunu td { background: var(--tatil); }
+#takvim { display: grid; grid-template-columns: repeat(7, minmax(0, 3rem)); gap: 4px; }
+#takvim span { text-align: center; font-size: .8rem; opacity: .6; }
+#takvim button { padding: .3rem 0; color: inherit; }
+#takvim button.sonu { opacity: .55; }
+#takvim button[aria-pressed="true"] { background: #e89000; color: #000; opacity: 1; }
+.nobetci { display: inline-flex; align-items: center; gap: .25rem; margin: 0 .8rem .2rem 0; }
+#sorunlar ul, #hata { color: var(--kotu); }
+.yazi { display: none; }
+@media print {
+  :root { color-scheme: light; }
+  .yazdirma-yok, .nobetci select, .nobetci input { display: none !important; }
+  .yazi { display: inline; }
+  body { font-size: 11px; padding: 0; }
+  th, td { padding: .1rem .3rem; }
+  h2 { margin-top: 0; }
+}
