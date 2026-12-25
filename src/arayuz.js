@@ -216,6 +216,10 @@
       ? el('ul', {}, ...sorunlar.map((x) => el('li', {}, x.gun ? `${x.gun} ${AYLAR[s.ay - 1]}: ${x.metin}` : x.metin)))
       : el('p', { className: 'yazdirma-yok' }, 'Bütün günler dolu, kurallara aykırı nöbet yok.'));
 
+    const secili = $('takvim-kisi').value;
+    $('takvim-kisi').replaceChildren(...s.kisiler.map((k) => el('option', { value: k.ad, textContent: k.ad })));
+    if (s.kisiler.some((k) => k.ad === secili)) $('takvim-kisi').value = secili;
+
     const o = D.ozet(gi, s.liste);
     $('ozet').replaceChildren(
       el('thead', {}, el('tr', {}, ...['Ad', 'Toplam', 'Hafta içi', 'Cuma', 'Cumartesi', 'Pazar', 'Tatil', 'İstediği gün'].map((b) => el('th', {}, b)))),
@@ -300,6 +304,13 @@
       { name: 'Özet', columns: ['Ad', 'Toplam', 'Hafta içi', 'Cuma', 'Cumartesi', 'Pazar', 'Tatil'].map((b, i) => ({ title: b, type: i ? 'sayi' : undefined, width: i ? 12 : 24 })), rows: o.map((x) => [x.ad, x.toplam, x.hafta, x.cuma, x.cumartesi, x.pazar, x.tatil]) },
     ]);
     indir(`nobet-${s.yil}-${String(s.ay).padStart(2, '0')}.xlsx`, veri, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  });
+  $('takvim').addEventListener('click', () => {
+    const ad = $('takvim-kisi').value;
+    const veri = D.takvim(s.yil, s.ay, ad, s.liste);
+    if (!veri) { hata(`${ad} bu ay hiç nöbet tutmuyor.`); return; }
+    hata('');
+    indir(`nobet-${s.yil}-${String(s.ay).padStart(2, '0')}-${ad.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}.ics`, veri, 'text/calendar');
   });
   $('yazdir').addEventListener('click', () => print());
   $('kopyala').addEventListener('click', async () => {

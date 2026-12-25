@@ -271,7 +271,33 @@
     });
   }
 
-  const api = { dagit, denetle, ozet, gunleriCoz, gunSayisi, gunTuru, sabitTatiller };
+  /* Bir kişinin nöbet günlerini takvime eklenebilen .ics metnine çevirir (tüm gün etkinlikleri). */
+  function takvim(yil, ay, ad, liste) {
+    const tarih = (g) => new Date(Date.UTC(yil, ay - 1, g)).toISOString().slice(0, 10).replace(/-/g, '');
+    const kacir = (m) => m.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
+    // Satırlar 75 baytı geçmesin (RFC 5545); Türkçe harf ortadan bölünmez.
+    const katla = (satir) => {
+      let cikti = '';
+      let bayt = 0;
+      for (const h of satir) {
+        const n = new TextEncoder().encode(h).length;
+        if (bayt + n > 73) { cikti += '\r\n '; bayt = 1; }
+        cikti += h;
+        bayt += n;
+      }
+      return cikti;
+    };
+    const gunler = Object.keys(liste).map(Number).filter((g) => liste[g].includes(ad)).sort((a, b) => a - b);
+    const satirlar = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//nobet-yaz//TR'];
+    for (const g of gunler) {
+      satirlar.push('BEGIN:VEVENT', `UID:${tarih(g)}-${encodeURIComponent(ad)}@nobet-yaz`, `DTSTAMP:${tarih(1)}T000000Z`,
+        `DTSTART;VALUE=DATE:${tarih(g)}`, `DTEND;VALUE=DATE:${tarih(g + 1)}`, `SUMMARY:${kacir(`Nöbet: ${ad}`)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT');
+    }
+    satirlar.push('END:VCALENDAR');
+    return gunler.length ? `${satirlar.map(katla).join('\r\n')}\r\n` : '';
+  }
+
+  const api = { dagit, denetle, ozet, gunleriCoz, gunSayisi, gunTuru, sabitTatiller, takvim };
   if (typeof module !== 'undefined') module.exports = api;
   else (root.NY = root.NY || {}).dagit = api;
 })(this);

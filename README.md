@@ -17,6 +17,7 @@ Hastane asistanları, hemşire ekipleri, okullar, eczaneler, güvenlik ekipleri 
 - Gruplar: ör. her gün bir asistan **ve** bir uzman
 - Listeyi elle değiştirin: değiştirdiğiniz nöbet sabitlenir, kalanı yeniden dağıtılır
 - Excel, yazdır/PDF, metin olarak kopyalama, yedek alma
+- Herkes için telefon takvimine eklenebilen `.ics` dosyası
 
 ## Kurallar nasıl işler
 
